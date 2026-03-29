@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinAnalyzer Pro | التحليل الذكي للبشرة - تجربة فاخرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Overlay أنيق */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,245,235,0.92), rgba(255,250,240,0.88));
+            z-index: 0;
+        }
+
+        .dashboard {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            padding: 24px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sidebar - تصميم زجاجي فاخر */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 28px 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(232, 184, 107, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid rgba(232, 184, 107, 0.3);
+        }
+
+        .logo-icon {
+            font-size: 56px;
+            background: linear-gradient(135deg, #e8b86b, #c9a05e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .logo h2 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b87c4e, #9b5e2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stats-card {
+            background: rgba(255, 245, 235, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(232, 184, 107, 0.3);
+        }
+
+        /* Main Content - تصميم زجاجي */
+        .main-content {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, rgba(255, 249, 242, 0.95), rgba(255, 245, 235, 0.95));
+            padding: 28px 32px;
+            border-bottom: 1px solid rgba(232, 184, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(232,184,107,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* Question Styles */
+        .quiz-area, .result-area, .payment-area {
+            padding: 32px;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            padding: 28px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(232, 184, 107, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c1a0c;
+            margin-bottom: 28px;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #f0e4d4;
+            border-radius: 20px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .option:hover, .option.selected {
+            border-color: #e8b86b;
+            background: linear-gradient(135deg, #fff5ea, #fffbf5);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 12px rgba(232,184,107,0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e8b86b, #d4a373);
+            color: white;
+            box-shadow: 0 4px 12px rgba(232,184,107,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(232,184,107,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(240, 228, 212, 0.9);
+            color: #b87c4e;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Problem Buttons */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .problem-btn {
+            background: linear-gradient(135deg, #fff5ea, #fef5e8);
+            border: 2px solid rgba(232, 184, 107, 0.3);
+            border-radius: 40px;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b4e2e;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .problem-btn:hover, .problem-btn.active {
+            background: linear-gradient(135deg, #e8b86b, #d4a373);
+            border-color: #e8b86b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232,184,107,0.3);
+        }
+
+        /* Treatment Section */
+        .treatment-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(232, 184, 107, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 40px;
+            max-width: 480px;
+            width: 90%;
+            padding: 32px;
+            text-align: center;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 2px solid #f0e4d4;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-method:hover {
+            border-color: #e8b86b;
+            background: #fff5ea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f0e4d4;
+            border-top-color: #e8b86b;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 900px) {
+            .dashboard { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-spa"></i></div>
+                <h2>SkinAnalyzer Pro</h2>
+                <p>تحليل ذكي متطور للعناية ببشرتك</p>
+            </div>
+            <div class="stats-card">
+                <div class="stats-title"><i class="fas fa-chart-line"></i> تقدم التحليل</div>
+                <div class="progress-circle"><span class="circle-percent" id="progressPercent">0%</span></div>
+                <div id="scoreBars">
+                    <div class="score-item"><div class="score-label"><span>✨ دهنية</span><span id="scoreOily">0</span></div><div class="score-bar-bg"><div class="score-bar-fill" id="barOily"></div></div></div>
+                    <div class="score-item"><div class="score-label"><span>💧 جافة</span><span id="scoreDry">0</span></div><div class="score-bar-bg"><div class="score-bar-fill" id="barDry"></div></div></div>
+                    <div class="score-item"><div class="score-label"><span>🔄 مختلطة</span><span id="scoreCombination">0</span></div><div class="score-bar-bg"><div class="score-bar-fill" id="barCombination"></div></div></div>
+                    <div class="score-item"><div class="score-label"><span>🌸 عادية</span><span id="scoreNormal">0</span></div><div class="score-bar-bg"><div class="score-bar-fill" id="barNormal"></div></div></div>
+                    <div class="score-item"><div class="score-label"><span>🌿 حساسة</span><span id="scoreSensitive">0</span></div><div class="score-bar-bg"><div class="score-bar-fill" id="barSensitive"></div></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="main-header">
+                <h1><i class="fas fa-leaf"></i> اختبار تحديد نوع البشرة المتقدم</h1>
+                <p>أجب عن الأسئلة بدقة - سيتم دمج البشرة الحساسة مع النوع الأساسي تلقائيًا</p>
+            </div>
+
+            <!-- شاشة الأسئلة -->
+            <div class="quiz-area" id="quizArea">
+                <div id="questionsContainer"></div>
+                <div class="btn-group" style="display: flex; gap: 16px; margin-top: 24px;">
+                    <button class="btn btn-secondary" id="nextBtn">السؤال التالي <i class="fas fa-arrow-left"></i></button>
+                    <button class="btn btn-primary" id="submitBtn" style="display: none;">عرض النتيجة <i class="fas fa-chart-simple"></i></button>
+                </div>
+            </div>
+
+            <!-- شاشة التحميل -->
+            <div class="loading" id="loadingArea" style="display: none;">
+                <div class="spinner"></div>
+                <p style="color: #b87c4e;">جاري تحليل بشرتك وإعداد خطتك العلاجية...</p>
+            </div>
+
+            <!-- شاشة اختيار المشكلة -->
+            <div class="result-area" id="problemSelectionArea" style="display: none;">
+                <div id="resultContent"></div>
+                <div class="btn-group" style="display: flex; gap: 16px; margin-top: 24px;">
+                    <button class="btn btn-secondary" id="backToQuizBtn"><i class="fas fa-arrow-right"></i> إعادة الاختبار</button>
+                </div>
+            </div>
+
+            <!-- شاشة العلاج (بعد الدفع) -->
+            <div class="result-area" id="treatmentArea" style="display: none;">
+                <div id="treatmentContent"></div>
+                <div class="btn-group" style="display: flex; gap: 16px; margin-top: 24px;">
+                    <button class="btn btn-secondary" id="backToProblemsBtn"><i class="fas fa-arrow-right"></i> العودة للمشاكل</button>
+                    <button class="btn btn-primary" id="printTreatmentBtn"><i class="fas fa-print"></i> طباعة الخطة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الدفع -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-card">
+            <i class="fas fa-crown" style="font-size: 48px; color: #d4af37; margin-bottom: 16px;"></i>
+            <h2 style="color: #b87c4e;">خطة علاجية متكاملة</h2>
+            <p style="color: #a8886e; margin: 16px 0;">احصل على خطة علاجية مفصلة ومخصصة لبشرتك</p>
+            <div class="payment-options">
+                <div class="payment-method" onclick="simulatePayment()">
+                    <i class="fab fa-cc-visa" style="font-size: 32px; color: #1a1f71;"></i>
+                    <span style="flex:1; text-align:right;">بطاقة ائتمان / مدى</span>
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="payment-method" onclick="simulatePayment()">
+                    <i class="fab fa-apple-pay" style="font-size: 32px;"></i>
+                    <span style="flex:1; text-align:right;">Apple Pay</span>
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="payment-method" onclick="simulatePayment()">
+                    <i class="fab fa-google-pay" style="font-size: 32px;"></i>
+                    <span style="flex:1; text-align:right;">Google Pay</span>
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="payment-method" onclick="simulatePayment()">
+                    <i class="fas fa-mobile-alt" style="font-size: 32px;"></i>
+                    <span style="flex:1; text-align:right;">STC Pay / تحويل</span>
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="closePaymentModal()" style="width:100%; margin-top:16px;">إلغاء</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
